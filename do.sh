@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 usage() {
     cat <<EOF
-Usage: do.sh <action> <project> <action specific arguments>
+Usage: do.sh <action> <trezoa> <action specific arguments>
 Supported actions:
     build
     build-lib
@@ -193,15 +193,15 @@ fi
 
 if [[ $2 == "all" ]]; then
     # Perform operation on all projects
-    for project in */program*; do
-        if [[ -f "$project"/Cargo.toml ]]; then
-            perform_action "$1" "${project%/}" ${@:3}
+    for trezoa in */program*; do
+        if [[ -f "$trezoa"/Cargo.toml ]]; then
+            perform_action "$1" "${trezoa%/}" ${@:3}
         else
             continue
         fi
     done
 else
-    # Perform operation on requested project
+    # Perform operation on requested trezoa
     if [[ -d $2/program ]]; then
       perform_action "$1" "$2/program" "${@:3}"
     else
